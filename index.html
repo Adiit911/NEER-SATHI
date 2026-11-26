@@ -1,0 +1,1858 @@
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Neer Sathi | Emergency Water Tanker Booking</title>
+        <script src="script.js"></script>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap'); :root {
+                --navy: #102a43;
+                --blue: #1479b8;
+                --blue2: #0e639b;
+                --cyan: #dff4fb;
+                --ink: #172b3a;
+                --muted: #667987;
+                --line: #e2eaf0;
+                --bg: #f7fafc;
+                --white: #fff;
+                --green: #16845b;
+                --shadow: 0 14px 38px rgba(17,52,76,.08)
+            }
+
+            * {
+                box-sizing: border-box
+            }
+
+            html {
+                scroll-behavior: smooth
+            }
+
+            body {
+                margin: 0;
+                background: var(--white);
+                color: var(--ink);
+                font-family: 'DM Sans',Arial,sans-serif;
+                line-height: 1.6
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none
+            }
+
+            button,input,select,textarea {
+                font: inherit
+            }
+
+            button {
+                cursor: pointer
+            }
+
+            .site-header {
+                position: sticky;
+                top: 0;
+                z-index: 20;
+                background: rgba(255,255,255,.95);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid var(--line)
+            }
+
+            .nav-inner {
+                max-width: 1160px;
+                margin: auto;
+                padding: 13px 24px;
+                display: flex;
+                align-items: center;
+                gap: 30px
+            }
+
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                font: 800 22px Manrope,sans-serif;
+                color: var(--navy);
+                letter-spacing: -.8px
+            }
+
+            .brand-mark {
+                display: grid;
+                place-items: center;
+                width: 35px;
+                height: 35px;
+                border-radius: 11px;
+                background: #e2f5fc;
+                font-size: 20px;
+                overflow: hidden
+            }
+
+            /* Header water droplet specific styles */
+            .header-droplet-svg {
+                width: 22px;
+                height: 28px;
+                display: block;
+                transition: transform 0.15s ease
+            }
+
+            .header-droplet-fill {
+                transition: y 0.45s cubic-bezier(.34,1.2,.64,1)
+            }
+
+            .confetti-burst {
+                animation: burst .5s ease-out
+            }
+
+            @keyframes burst {
+                0% {
+                    transform: scale(1)
+                }
+
+                50% {
+                    transform: scale(1.3)
+                }
+
+                100% {
+                    transform: scale(1)
+                }
+            }
+
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 25px;
+                margin-left: auto
+            }
+
+            .nav-links a {
+                font-size: 14px;
+                color: #5e7180;
+                font-weight: 600
+            }
+
+            .nav-links a:hover,.nav-links a.active {
+                color: var(--blue)
+            }
+
+            .nav-actions {
+                margin-left: 4px
+            }
+
+            .cart-link {
+                font-size: 13px;
+                font-weight: 700;
+                background: #eff8fc;
+                padding: 10px 13px;
+                border-radius: 10px;
+                white-space: nowrap
+            }
+
+            .cart-count {
+                display: inline-grid;
+                place-items: center;
+                background: var(--blue);
+                color: #fff;
+                width: 21px;
+                height: 21px;
+                border-radius: 50%;
+                font-size: 11px;
+                margin-left: 4px
+            }
+
+            .menu-toggle {
+                display: none;
+                background: none;
+                border: 0;
+                font-size: 23px;
+                color: var(--navy)
+            }
+
+            .hero {
+                max-width: 1160px;
+                margin: 0 auto;
+                padding: 76px 24px 80px;
+                display: grid;
+                grid-template-columns: 1.08fr .92fr;
+                align-items: center;
+                gap: 45px;
+                min-height: 520px
+            }
+
+            .eyebrow {
+                font-size: 11px;
+                letter-spacing: 2px;
+                color: var(--blue);
+                font-weight: 800
+            }
+
+            .hero h1,.page-intro h1 {
+                font: 800 clamp(38px,5vw,59px)/1.12 Manrope,sans-serif;
+                letter-spacing: -2.4px;
+                color: var(--navy);
+                margin: 15px 0 18px
+            }
+
+            .hero h1 span {
+                color: var(--blue)
+            }
+
+            .hero-content>p {
+                font-size: 16px;
+                color: var(--muted);
+                max-width: 560px;
+                line-height: 1.8
+            }
+
+            .hero-actions {
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+                margin: 27px 0
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 9px;
+                border: 0;
+                border-radius: 10px;
+                padding: 12px 18px;
+                font-weight: 700;
+                font-size: 14px;
+                transition: .2s
+            }
+
+            .btn:hover {
+                transform: translateY(-1px)
+            }
+
+            .btn-primary {
+                background: var(--blue);
+                color: white;
+                box-shadow: 0 7px 16px #1479b82b
+            }
+
+            .btn-primary:hover {
+                background: var(--blue2)
+            }
+
+            .btn-outline {
+                border: 1px solid #cbd9e2;
+                color: var(--navy);
+                background: white
+            }
+
+            .btn-light {
+                background: #eef6fa;
+                color: var(--navy)
+            }
+
+            .btn-white {
+                background: white;
+                color: var(--blue)
+            }
+
+            .btn-small {
+                padding: 7px 10px;
+                font-size: 12px
+            }
+
+            .hero-trust {
+                display: flex;
+                gap: 18px;
+                flex-wrap: wrap;
+                color: #58717f;
+                font-size: 12px;
+                font-weight: 600
+            }
+
+            .hero-visual {
+                height: 350px;
+                position: relative;
+                display: grid;
+                place-items: center;
+                background: linear-gradient(140deg,#e8f8fc,#d8eff8);
+                border-radius: 36px;
+                overflow: hidden
+            }
+
+            .hero-circle {
+                position: absolute;
+                border: 1px solid #b9e2f0;
+                border-radius: 50%
+            }
+
+            .circle-one {
+                width: 330px;
+                height: 330px
+            }
+
+            .circle-two {
+                width: 250px;
+                height: 250px
+            }
+
+            .water-card {
+                position: relative;
+                width: 210px;
+                height: 235px;
+                border-radius: 32px 32px 42px 42px;
+                background: linear-gradient(155deg,#fff,#c7eaf6);
+                box-shadow: 0 25px 40px #246b8b28;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                border: 7px solid #f8fdff
+            }
+
+            .water-drop {
+                font-size: 67px;
+                filter: drop-shadow(0 7px 6px #1977a333)
+            }
+
+            .water-card-title {
+                font: 800 26px Manrope;
+                color: var(--navy);
+                letter-spacing: -1px
+            }
+
+            .water-card-sub {
+                font-size: 9px;
+                letter-spacing: 2px;
+                color: var(--blue);
+                font-weight: 800
+            }
+
+            .water-wave {
+                position: absolute;
+                bottom: -25px;
+                left: -10%;
+                width: 120%;
+                height: 65px;
+                background: #6bc5e5;
+                border-radius: 50% 50% 0 0;
+                opacity: .65
+            }
+
+            .floating-note {
+                position: absolute;
+                bottom: 37px;
+                right: 18px;
+                background: white;
+                border-radius: 13px;
+                padding: 12px 16px;
+                box-shadow: var(--shadow);
+                display: flex;
+                align-items: center;
+                gap: 10px
+            }
+
+            .floating-note>span {
+                font-size: 25px
+            }
+
+            .floating-note b,.floating-note small {
+                display: block
+            }
+
+            .floating-note b {
+                font-size: 12px
+            }
+
+            .floating-note small {
+                font-size: 10px;
+                color: var(--muted)
+            }
+
+            .section {
+                max-width: 1160px;
+                margin: auto;
+                padding: 58px 24px
+            }
+
+            .section-heading {
+                display: flex;
+                align-items: end;
+                justify-content: space-between;
+                gap: 20px;
+                margin-bottom: 25px
+            }
+
+            .section-heading h2,.cta-section h2 {
+                font: 800 clamp(25px,3vw,34px)/1.2 Manrope,sans-serif;
+                letter-spacing: -1px;
+                color: var(--navy);
+                margin: 8px 0
+            }
+
+            .section-heading p {
+                color: var(--muted);
+                margin: 5px 0
+            }
+
+            .text-link {
+                font-size: 13px;
+                color: var(--blue);
+                font-weight: 700;
+                white-space: nowrap
+            }
+
+            .product-grid {
+                display: grid;
+                grid-template-columns: repeat(3,1fr);
+                gap: 19px
+            }
+
+            .product-card {
+                border: 1px solid var(--line);
+                border-radius: 17px;
+                padding: 19px;
+                background: white;
+                transition: .2s
+            }
+
+            .product-card:hover {
+                transform: translateY(-4px);
+                box-shadow: var(--shadow)
+            }
+
+            .product-visual {
+                height: 145px;
+                background: linear-gradient(135deg,#e8f7fb,#f5fbfd);
+                border-radius: 12px;
+                display: grid;
+                place-items: center;
+                margin-bottom: 16px
+            }
+
+            .truck-emoji {
+                font-size: 68px;
+                filter: drop-shadow(0 8px 5px #173c4a20)
+            }
+
+            .product-card h3 {
+                font: 700 17px Manrope;
+                color: var(--navy);
+                margin: 0 0 4px
+            }
+
+            .muted {
+                color: var(--muted);
+                font-size: 13px
+            }
+
+            .product-meta {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin: 17px 0
+            }
+
+            .price {
+                font: 800 23px Manrope;
+                color: var(--navy)
+            }
+
+            .price small {
+                font: 500 11px 'DM Sans';
+                color: var(--muted)
+            }
+
+            .product-card .btn {
+                width: 100%
+            }
+
+            .how-section {
+                padding-top: 35px;
+                padding-bottom: 75px
+            }
+
+            .steps-grid {
+                display: grid;
+                grid-template-columns: repeat(3,1fr);
+                gap: 18px
+            }
+
+            .step-card {
+                position: relative;
+                border: 1px solid var(--line);
+                border-radius: 16px;
+                padding: 23px
+            }
+
+            .step-number {
+                font: 800 12px Manrope;
+                color: #8ebfd5;
+                letter-spacing: 1px
+            }
+
+            .step-icon {
+                font-size: 28px;
+                margin: 13px 0 5px
+            }
+
+            .step-card h3 {
+                font: 700 17px Manrope;
+                color: var(--navy);
+                margin: 4px 0
+            }
+
+            .step-card p {
+                font-size: 13px;
+                color: var(--muted);
+                margin: 5px 0
+            }
+
+            .cta-section {
+                max-width: 1112px;
+                margin: 15px auto 45px;
+                padding: 34px 38px;
+                background: linear-gradient(110deg,#126fa9,#0c527f);
+                border-radius: 20px;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 20px
+            }
+
+            .cta-section .eyebrow {
+                color: #aee7fb
+            }
+
+            .cta-section h2 {
+                color: white;
+                max-width: 600px
+            }
+
+            .cta-section p {
+                color: #d7edf7;
+                margin: 4px 0 0
+            }
+
+            .prototype-note {
+                text-align: center;
+                font-size: 11px;
+                color: #81919b;
+                padding: 0 20px 22px
+            }
+
+            .page-wrap {
+                max-width: 1120px;
+                margin: auto;
+                padding: 44px 24px 75px;
+                min-height: 65vh
+            }
+
+            .page-intro {
+                margin-bottom: 28px
+            }
+
+            .page-intro h1 {
+                font-size: 43px;
+                margin: 9px 0
+            }
+
+            .page-intro p {
+                color: var(--muted);
+                margin: 0
+            }
+
+            .page-intro.compact {
+                margin-bottom: 25px
+            }
+
+            .page-intro.compact h1 {
+                font-size: 37px
+            }
+
+            .toolbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin: 22px 0
+            }
+
+            .search-box {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                border: 1px solid var(--line);
+                border-radius: 10px;
+                padding: 0 13px;
+                width: min(380px,100%);
+                color: #81919b
+            }
+
+            .search-box input {
+                border: 0;
+                outline: 0;
+                padding: 12px 0;
+                width: 100%
+            }
+
+            .panel {
+                background: white;
+                border: 1px solid var(--line);
+                border-radius: 16px;
+                padding: 22px;
+                box-shadow: 0 5px 20px #16394c08
+            }
+
+            .cart-layout,.checkout-layout {
+                display: grid;
+                grid-template-columns: 1.5fr .8fr;
+                gap: 20px;
+                align-items: start
+            }
+
+            .cart-item {
+                display: grid;
+                grid-template-columns: 65px 1fr auto;
+                gap: 15px;
+                padding: 17px 0;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .cart-item:first-child {
+                padding-top: 0
+            }
+
+            .cart-item:last-child {
+                border: 0;
+                padding-bottom: 0
+            }
+
+            .mini-visual {
+                width: 62px;
+                height: 62px;
+                border-radius: 12px;
+                background: #eaf7fb;
+                display: grid;
+                place-items: center;
+                font-size: 28px
+            }
+
+            .cart-item h3 {
+                margin: 0;
+                color: var(--navy);
+                font: 700 15px Manrope
+            }
+
+            .qty-control {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin: 9px 0 4px
+            }
+
+            .qty-control button {
+                border: 1px solid var(--line);
+                background: #f6fafc;
+                width: 26px;
+                height: 26px;
+                border-radius: 7px
+            }
+
+            .remove-btn {
+                border: 0;
+                background: none;
+                color: #c24e4e;
+                font-size: 11px;
+                padding: 0
+            }
+
+            .summary-panel h2,.panel h2 {
+                font: 800 19px Manrope;
+                color: var(--navy);
+                margin: 0 0 13px
+            }
+
+            .summary-line {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 10px 0;
+                border-bottom: 1px solid var(--line);
+                font-size: 13px
+            }
+
+            .summary-total {
+                border: 0;
+                margin-top: 5px;
+                align-items: center
+            }
+
+            .summary-total strong {
+                font: 800 24px Manrope;
+                color: var(--navy)
+            }
+
+            .summary-panel .btn {
+                width: 100%;
+                margin-top: 10px
+            }
+
+            .small-note {
+                font-size: 11px;
+                color: #81919b;
+                line-height: 1.6
+            }
+
+            .empty-state {
+                text-align: center;
+                padding: 55px 20px;
+                border: 1px dashed #cbdce5;
+                border-radius: 16px;
+                background: #fbfdfe
+            }
+
+            .empty-state h2 {
+                font: 800 22px Manrope;
+                color: var(--navy);
+                margin: 8px
+            }
+
+            .empty-state p {
+                color: var(--muted);
+                font-size: 13px
+            }
+
+            .empty-icon {
+                font-size: 45px
+            }
+
+            .form-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+                margin: 17px 0
+            }
+
+            .form-grid label,.admin-form label,.login-panel label {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                font-size: 12px;
+                font-weight: 700;
+                color: #405565
+            }
+
+            .form-grid input,.form-grid select,.form-grid textarea,.admin-form input,.login-panel input,.search-input,.track-row input {
+                width: 100%;
+                padding: 11px 12px;
+                border: 1px solid #dce6ec;
+                border-radius: 9px;
+                outline: 0;
+                background: white;
+                color: var(--ink);
+                font-size: 13px
+            }
+
+            .form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus,.admin-form input:focus,.track-row input:focus {
+                border-color: #63acd0;
+                box-shadow: 0 0 0 3px #dff3fa
+            }
+
+            .form-grid .full {
+                grid-column: 1/-1
+            }
+
+            .form-grid textarea {
+                resize: vertical
+            }
+
+            .checkout-layout .panel>.btn {
+                width: 100%
+            }
+
+            .delivery-choice {
+                display: grid;
+                grid-template-columns: repeat(3,1fr);
+                gap: 10px;
+                margin: 16px 0
+            }
+
+            .delivery-option {
+                border: 1px solid var(--line);
+                border-radius: 11px;
+                padding: 13px;
+                cursor: pointer;
+                display: block
+            }
+
+            .delivery-option:has(input:checked) {
+                border-color: var(--blue);
+                background: #f0f9fd;
+                box-shadow: 0 0 0 2px #d8f0fa
+            }
+
+            .delivery-option input {
+                accent-color: var(--blue)
+            }
+
+            .delivery-option b,.delivery-option span {
+                display: block
+            }
+
+            .delivery-option b {
+                font-size: 13px;
+                color: var(--navy)
+            }
+
+            .delivery-option span {
+                font-size: 11px;
+                color: var(--muted)
+            }
+
+            .delivery-option strong {
+                display: block;
+                color: var(--blue);
+                font-size: 13px;
+                margin-top: 6px
+            }
+
+            .delivery-summary {
+                background: #f3f9fc;
+                border-radius: 10px;
+                padding: 12px;
+                margin: 10px 0;
+                font-size: 13px
+            }
+
+            .success-box {
+                text-align: center;
+                padding: 45px 20px;
+                border: 1px solid #cde9dd;
+                background: #f5fcf8;
+                border-radius: 17px
+            }
+
+            .success-box h2 {
+                color: #176d4e
+            }
+
+            .success-box p {
+                color: #4c665b;
+                font-size: 13px
+            }
+
+            .success-box .btn {
+                margin-top: 12px
+            }
+
+            .track-search {
+                max-width: 760px;
+                margin-bottom: 22px
+            }
+
+            .track-search label {
+                font-size: 12px;
+                font-weight: 700;
+                display: block;
+                margin-bottom: 8px
+            }
+
+            .track-row {
+                display: flex;
+                gap: 10px
+            }
+
+            .track-row input {
+                flex: 1
+            }
+
+            .order-card {
+                border: 1px solid var(--line);
+                border-radius: 15px;
+                padding: 19px;
+                margin: 14px 0
+            }
+
+            .order-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 15px;
+                padding-bottom: 13px;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .order-id {
+                font: 800 14px Manrope;
+                color: var(--navy)
+            }
+
+            .status {
+                display: inline-block;
+                border-radius: 30px;
+                padding: 5px 10px;
+                font-size: 10px;
+                font-weight: 800;
+                background: #fff4dd;
+                color: #956100
+            }
+
+            .status.confirmed,.status.scheduled {
+                background: #e8f3ff;
+                color: #2165a2
+            }
+
+            .status.out-for-delivery {
+                background: #e9f7fb;
+                color: #08718b
+            }
+
+            .status.delivered {
+                background: #e8f7ef;
+                color: #16734d
+            }
+
+            .status.cancelled {
+                background: #fceeee;
+                color: #a33c3c
+            }
+
+            .order-details {
+                display: grid;
+                grid-template-columns: 1.2fr 1fr auto;
+                gap: 15px;
+                padding: 15px 0;
+                font-size: 12px;
+                color: #526775
+            }
+
+            .order-actions {
+                display: flex;
+                gap: 8px
+            }
+
+            .login-panel {
+                max-width: 420px;
+                display: grid;
+                gap: 10px
+            }
+
+            .login-panel small {
+                color: var(--muted);
+                font-size: 11px
+            }
+
+            .stats-grid {
+                display: grid;
+                grid-template-columns: repeat(4,1fr);
+                gap: 13px;
+                margin: 20px 0
+            }
+
+            .stat-card {
+                border: 1px solid var(--line);
+                border-radius: 13px;
+                padding: 16px;
+                background: white
+            }
+
+            .stat-card span {
+                display: block;
+                color: var(--muted);
+                font-size: 11px
+            }
+
+            .stat-card strong {
+                display: block;
+                font: 800 25px Manrope;
+                color: var(--navy);
+                margin-top: 6px
+            }
+
+            .tabs {
+                display: flex;
+                gap: 8px;
+                margin: 20px 0
+            }
+
+            .tab-button {
+                border: 1px solid var(--line);
+                background: white;
+                color: #617482;
+                padding: 9px 14px;
+                border-radius: 9px;
+                font-size: 12px;
+                font-weight: 700
+            }
+
+            .tab-button.active {
+                background: #eaf6fb;
+                border-color: #b9deed;
+                color: var(--blue)
+            }
+
+            .admin-panel {
+                margin-bottom: 20px
+            }
+
+            .panel-heading {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 15px;
+                margin-bottom: 15px
+            }
+
+            .panel-heading h2 {
+                margin: 0
+            }
+
+            .panel-heading p {
+                margin: 3px 0
+            }
+
+            .search-input {
+                max-width: 230px
+            }
+
+            .table-wrap {
+                overflow-x: auto
+            }
+
+            table {
+                border-collapse: collapse;
+                width: 100%;
+                min-width: 760px;
+                text-align: left
+            }
+
+            th,td {
+                padding: 12px 10px;
+                border-bottom: 1px solid var(--line);
+                font-size: 11px;
+                vertical-align: middle
+            }
+
+            th {
+                color: #657986;
+                background: #f7fafc;
+                font-weight: 800
+            }
+
+            td select {
+                padding: 7px;
+                border: 1px solid var(--line);
+                border-radius: 7px;
+                font-size: 11px
+            }
+
+            .admin-form {
+                display: grid;
+                grid-template-columns: repeat(4,1fr);
+                gap: 12px;
+                align-items: end;
+                margin: 18px 0
+            }
+
+            .admin-form .btn {
+                min-height: 40px
+            }
+
+            .admin-list {
+                margin-top: 15px
+            }
+
+            .admin-list-row {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 15px;
+                padding: 13px 0;
+                border-top: 1px solid var(--line)
+            }
+
+            .admin-list-row strong,.admin-list-row small {
+                display: block
+            }
+
+            .admin-list-row small {
+                color: var(--muted)
+            }
+
+            .row-actions {
+                display: flex;
+                gap: 6px
+            }
+
+            .site-footer {
+                background: #102b41;
+                color: #d5e5ed;
+                padding: 28px 24px
+            }
+
+            .footer-inner {
+                max-width: 1120px;
+                margin: auto;
+                display: flex;
+                justify-content: space-between;
+                gap: 25px;
+                align-items: center
+            }
+
+            .site-footer .brand {
+                color: white
+            }
+
+            .site-footer p {
+                font-size: 11px;
+                color: #a9c0ce;
+                margin: 6px 0
+            }
+
+            .footer-admin {
+                display: inline-block;
+                margin-top: 8px;
+                padding: 7px 14px;
+                border: 1px solid #3a5a73;
+                border-radius: 8px;
+                font-size: 12px;
+                font-weight: 700;
+                color: #d5e5ed;
+                transition: .2s
+            }
+
+            .footer-admin:hover {
+                background: var(--blue);
+                border-color: var(--blue);
+                color: white
+            }
+
+            .toast {
+                position: fixed;
+                z-index: 50;
+                right: 22px;
+                bottom: 22px;
+                background: #102b41;
+                color: white;
+                padding: 12px 18px;
+                border-radius: 10px;
+                box-shadow: var(--shadow);
+                font-size: 13px;
+                max-width: calc(100% - 44px)
+            }
+
+            @media(max-width: 800px) {
+                .nav-inner {
+                    gap:12px
+                }
+
+                .menu-toggle {
+                    display: block;
+                    margin-left: auto
+                }
+
+                .nav-links {
+                    display: none;
+                    position: absolute;
+                    top: 62px;
+                    left: 0;
+                    right: 0;
+                    background: white;
+                    border-bottom: 1px solid var(--line);
+                    padding: 18px 24px;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 16px
+                }
+
+                .nav-links.open {
+                    display: flex
+                }
+
+                .nav-actions {
+                    margin-left: 0
+                }
+
+                .hero {
+                    grid-template-columns: 1fr;
+                    padding-top: 48px;
+                    gap: 25px
+                }
+
+                .hero-visual {
+                    height: 300px
+                }
+
+                .product-grid {
+                    grid-template-columns: repeat(2,1fr)
+                }
+
+                .cart-layout,.checkout-layout {
+                    grid-template-columns: 1fr
+                }
+
+                .stats-grid {
+                    grid-template-columns: repeat(2,1fr)
+                }
+
+                .admin-form {
+                    grid-template-columns: repeat(2,1fr)
+                }
+
+                .cta-section {
+                    margin-left: 20px;
+                    margin-right: 20px
+                }
+            }
+
+            @media(max-width: 560px) {
+                .nav-inner {
+                    padding:11px 15px
+                }
+
+                .brand {
+                    font-size: 19px
+                }
+
+                .cart-text {
+                    display: none
+                }
+
+                .cart-link {
+                    padding: 9px
+                }
+
+                .cart-count {
+                    font-size: 11px
+                }
+
+                .hero {
+                    padding: 40px 19px 55px
+                }
+
+                .hero h1 {
+                    font-size: 39px;
+                    letter-spacing: -1.8px
+                }
+
+                .hero-visual {
+                    height: 260px
+                }
+
+                .section {
+                    padding: 42px 19px
+                }
+
+                .section-heading {
+                    align-items: flex-start;
+                    flex-direction: column
+                }
+
+                .product-grid,.steps-grid {
+                    grid-template-columns: 1fr
+                }
+
+                .product-visual {
+                    height: 125px
+                }
+
+                .cta-section {
+                    margin: 5px 15px 30px;
+                    padding: 25px;
+                    align-items: flex-start;
+                    flex-direction: column
+                }
+
+                .page-wrap {
+                    padding: 33px 17px 55px
+                }
+
+                .page-intro h1 {
+                    font-size: 34px
+                }
+
+                .form-grid {
+                    grid-template-columns: 1fr
+                }
+
+                .form-grid .full {
+                    grid-column: auto
+                }
+
+                .delivery-choice {
+                    grid-template-columns: 1fr
+                }
+
+                .track-row {
+                    flex-direction: column
+                }
+
+                .order-details {
+                    grid-template-columns: 1fr
+                }
+
+                .order-top {
+                    align-items: flex-start;
+                    flex-direction: column
+                }
+
+                .stats-grid {
+                    gap: 8px
+                }
+
+                .stat-card {
+                    padding: 12px
+                }
+
+                .stat-card strong {
+                    font-size: 21px
+                }
+
+                .admin-form {
+                    grid-template-columns: 1fr
+                }
+
+                .panel {
+                    padding: 17px
+                }
+
+                .footer-inner {
+                    align-items: flex-start;
+                    flex-direction: column
+                }
+            }
+
+            [hidden] {
+                display: none!important
+            }
+
+            .dash-top {
+                display: flex;
+                justify-content: flex-end;
+                margin-top: -6px
+            }
+
+            .modal-backdrop {
+                position: fixed;
+                inset: 0;
+                z-index: 60;
+                background: rgba(16,42,67,.55);
+                display: grid;
+                place-items: center;
+                padding: 20px
+            }
+
+            .modal {
+                background: white;
+                border-radius: 16px;
+                padding: 24px;
+                width: min(460px,100%);
+                max-height: 90vh;
+                overflow: auto;
+                box-shadow: var(--shadow)
+            }
+
+            .modal h2 {
+                font: 800 20px Manrope;
+                color: var(--navy);
+                margin: 0 0 12px
+            }
+
+            .modal .btn {
+                width: 100%;
+                margin-top: 14px
+            }
+
+            .modal .summary-line b {
+                text-align: right
+            }
+
+            .product-visual {
+                place-items: end center;
+                padding-bottom: 12px;
+                overflow: hidden
+            }
+
+            .tank-icon {
+                display: block;
+                height: auto;
+                max-width: 100%;
+                filter: drop-shadow(0 6px 4px #173c4a22)
+            }
+
+            .cart-item {
+                grid-template-columns: 92px 1fr auto
+            }
+
+            .mini-visual {
+                width: 88px;
+                place-items: center;
+                padding: 0 3px;
+                overflow: hidden
+            }
+
+            .btn:disabled,.btn[disabled] {
+                opacity: .55;
+                cursor: not-allowed;
+                transform: none
+            }
+        </style>
+        <style>
+            /* Water droplet progress tracker – globally on every page, placed under header */
+            .droplet-bar {
+                position: sticky;
+                top: 62px;
+                /* sits just below the sticky header */
+                z-index: 15;
+                background: rgba(255,255,255,0.92);
+                backdrop-filter: blur(6px);
+                border-bottom: 1px solid #e2eaf0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 16px;
+                padding: 6px 16px;
+                flex-wrap: wrap;
+                font-family: 'DM Sans', Arial, sans-serif;
+            }
+
+            .droplet-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                user-select: none;
+            }
+
+            .droplet-svg {
+                width: 42px;
+                height: 52px;
+                display: block;
+                transition: transform 0.15s ease;
+            }
+
+            .droplet-fill {
+                transition: y 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+            }
+
+            .droplet-label {
+                font-size: 9px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+                color: #5e7180;
+                margin-top: 2px;
+                text-align: center;
+            }
+
+            .step-indicator {
+                display: flex;
+                gap: 5px;
+                align-items: center;
+            }
+
+            .step-indicator .dot {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #dce6ec;
+                transition: background 0.2s;
+            }
+
+            .step-indicator .dot.active {
+                background: #1479b8;
+            }
+
+            .confetti-burst {
+                animation: burst 0.5s ease-out;
+            }
+
+            @keyframes burst {
+                0% {
+                    transform: scale(1);
+                }
+
+                50% {
+                    transform: scale(1.18);
+                }
+
+                100% {
+                    transform: scale(1);
+                }
+            }
+
+            @media (max-width: 560px) {
+                .droplet-bar {
+                    top: 55px;
+                    gap: 8px;
+                    padding: 4px 8px;
+                }
+
+                .droplet-svg {
+                    width: 34px;
+                    height: 42px;
+                }
+            }
+        </style>
+    </head>
+    <body data-page="home">
+        <header id="site-header" class="site-header">
+            <div class="nav-inner">
+                <a class="brand" href="index.html">
+                    <span class="brand-mark">
+                        <svg class="header-droplet-svg" viewBox="0 0 60 74" aria-label="Water droplet progress" role="img">
+                            <path d="M30 6 C30 6 12 26 12 44 C12 55 20 64 30 64 C40 64 48 55 48 44 C48 26 30 6 30 6 Z" fill="#f0f9fd" stroke="#1479b8" stroke-width="4" stroke-linejoin="round"></path>
+                            <clipPath id="header-droplet-clip">
+                                <path d="M30 6 C30 6 12 26 12 44 C12 55 20 64 30 64 C40 64 48 55 48 44 C48 26 30 6 30 6 Z"></path>
+                            </clipPath>
+                            <rect id="header-droplet-fill" class="header-droplet-fill" x="8" y="64" width="44" height="0" fill="#1479b8" opacity="0.9" clip-path="url(#header-droplet-clip)"></rect>
+                            <ellipse cx="23" cy="30" rx="5" ry="9" fill="white" opacity="0.2" clip-path="url(#header-droplet-clip)"></ellipse>
+                        </svg>
+                    </span>
+                    Neer Sathi
+      
+                </a>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+                <nav class="nav-links" id="nav-links">
+                    <a class="" href="tankers.html">Tankers</a>
+                    <a class="" href="orders.html">Track Booking</a>
+                </nav>
+                <div class="nav-actions">
+                    <a class="cart-link" href="cart.html" aria-label="Selected tankers">
+                        📋 <span class="cart-text">Selected Tankers</span>
+                        <span class="cart-count" id="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+        <!-- DROPLET PROGRESS TRACKER – visible on every page, directly under header -->
+        <main>
+            <section class="hero">
+                <div class="hero-content">
+                    <span class="eyebrow">EMERGENCY DRINKING WATER SUPPLY</span>
+                    <h1>
+                        Water shortage?<br>
+                        <span>We've got you covered.</span>
+                    </h1>
+                    <p>Book drinking water tankers for your home, apartment or community. Choose your capacity, select a delivery speed and view transparent pricing before confirming.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="tankers.html">
+                            Book a tanker <span>→</span>
+                        </a>
+                        <a class="btn btn-outline" href="orders.html">Track my booking</a>
+                    </div>
+                    <div class="hero-trust">
+                        <span>✓ Clear pricing</span>
+                        <span>✓ Flexible capacity</span>
+                        <span>✓ Schedule tracking</span>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-circle circle-one"></div>
+                    <div class="hero-circle circle-two"></div>
+                    <div class="water-card">
+                        <div class="water-drop">💧</div>
+                        <div class="water-card-title">Neer Sathi</div>
+                        <div class="water-card-sub">WATER ON THE WAY</div>
+                        <div class="water-wave"></div>
+                    </div>
+                    <div class="floating-note">
+                        <span>🚛</span>
+                        <div>
+                            <b>Emergency supply</b>
+                            <small>Book in a few steps</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">POPULAR TANKERS</span>
+                        <h2>Choose the capacity you need</h2>
+                        <p>Popular sizes for homes and communities. View all tankers for larger capacities.</p>
+                    </div>
+                    <a class="text-link" href="tankers.html">View all tankers →</a>
+                </div>
+                <div class="product-grid" id="home-products">
+                    <article class="product-card">
+                        <div class="product-visual">
+                            <svg class="tank-icon" viewBox="0 0 117 70" style="width:130px" role="img" aria-label="2,000 litre water tanker" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="58.5" cy="67.5" rx="55.5" ry="2.5" fill="#173c4a" opacity=".13"></ellipse>
+                                <rect x="4" y="54" width="109" height="5" rx="1.5" fill="#0b4d75"></rect>
+                                <rect x="6" y="28" width="70" height="26" rx="13" fill="#1479b8"></rect>
+                                <rect x="14" y="31" width="54" height="3.6" rx="2" fill="#fff" opacity=".28"></rect>
+                                <path d="M29.8 31V51M53.6 31V51" stroke="#0e639b" stroke-width="1.6" opacity=".8"></path>
+                                <rect x="35" y="24" width="12" height="5" rx="1.5" fill="#0e639b"></rect>
+                                <rect x="33" y="22.5" width="16" height="2.5" rx="1.2" fill="#0b4d75"></rect>
+                                <path d="M41 34.8421052631579c-3.4210526315789473 4.447368421052632-4.7894736842105265 6.842105263157895-4.7894736842105265 8.894736842105264a4.7894736842105265 4.7894736842105265 0 0 0 9.578947368421053 0c0-2.0526315789473686-1.368421052631579-4.447368421052632-4.7894736842105265-8.894736842105264Z" fill="#fff" opacity=".92"></path>
+                                <rect x="1" y="52" width="6" height="4" rx="1.5" fill="#0b4d75"></rect>
+                                <rect x="1" y="55" width="3" height="6" rx="1" fill="#0b4d75"></rect>
+                                <path d="M79 57V27H98L105 40H113V57Z" fill="#0b4d75"></path>
+                                <path d="M83 31H96L101 40H83Z" fill="#bfe8f7"></path>
+                                <rect x="110" y="45" width="3" height="5" rx="1" fill="#ffd45e"></rect>
+                                <rect x="111" y="55" width="5" height="4" rx="1.5" fill="#0b4d75"></rect>
+                                <circle cx="101" cy="58" r="8" fill="#1f2d36"></circle>
+                                <circle cx="101" cy="58" r="3.6" fill="#cfd8dc"></circle>
+                                <circle cx="101" cy="58" r="1.2" fill="#5b6b75"></circle>
+                                <circle cx="18" cy="58" r="8" fill="#1f2d36"></circle>
+                                <circle cx="18" cy="58" r="3.6" fill="#cfd8dc"></circle>
+                                <circle cx="18" cy="58" r="1.2" fill="#5b6b75"></circle>
+                            </svg>
+                        </div>
+                        <h3>2,000 Litre Water Tanker</h3>
+                        <div class="muted">2,000 litres capacity</div>
+                        <div class="product-meta">
+                            <span class="price">
+                                ₹1,200 <small>/ tanker</small>
+                            </span>
+                            <span class="muted">5 available</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="addToCart('t2000')">Select tanker</button>
+                    </article>
+                    <article class="product-card">
+                        <div class="product-visual">
+                            <svg class="tank-icon" viewBox="0 0 133 70" style="width:148px" role="img" aria-label="3,000 litre water tanker" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="66.5" cy="67.5" rx="63.5" ry="2.5" fill="#173c4a" opacity=".13"></ellipse>
+                                <rect x="4" y="53.6" width="125" height="5" rx="1.5" fill="#0b4d75"></rect>
+                                <rect x="6" y="25.6" width="86" height="28" rx="14" fill="#1479b8"></rect>
+                                <rect x="14" y="28.6" width="70" height="3.9" rx="2" fill="#fff" opacity=".28"></rect>
+                                <path d="M35.24 28.6V50.6M64.48 28.6V50.6" stroke="#0e639b" stroke-width="1.6" opacity=".8"></path>
+                                <rect x="43" y="21.6" width="12" height="5" rx="1.5" fill="#0e639b"></rect>
+                                <rect x="41" y="20.1" width="16" height="2.5" rx="1.2" fill="#0b4d75"></rect>
+                                <path d="M49 32.968421052631584c-3.6842105263157894 4.789473684210526-5.157894736842105 7.368421052631579-5.157894736842105 9.578947368421051a5.157894736842105 5.157894736842105 0 0 0 10.31578947368421 0c0-2.2105263157894735-1.4736842105263157-4.789473684210526-5.157894736842105-9.578947368421051Z" fill="#fff" opacity=".92"></path>
+                                <rect x="1" y="51.6" width="6" height="4" rx="1.5" fill="#0b4d75"></rect>
+                                <rect x="1" y="54.6" width="3" height="6" rx="1" fill="#0b4d75"></rect>
+                                <path d="M95 56.6V25.6H114L121 38.6H129V56.6Z" fill="#0b4d75"></path>
+                                <path d="M99 29.6H112L117 38.6H99Z" fill="#bfe8f7"></path>
+                                <rect x="126" y="44.6" width="3" height="5" rx="1" fill="#ffd45e"></rect>
+                                <rect x="127" y="54.6" width="5" height="4" rx="1.5" fill="#0b4d75"></rect>
+                                <circle cx="117" cy="57.6" r="8.4" fill="#1f2d36"></circle>
+                                <circle cx="117" cy="57.6" r="3.8" fill="#cfd8dc"></circle>
+                                <circle cx="117" cy="57.6" r="1.3" fill="#5b6b75"></circle>
+                                <circle cx="18" cy="57.6" r="8.4" fill="#1f2d36"></circle>
+                                <circle cx="18" cy="57.6" r="3.8" fill="#cfd8dc"></circle>
+                                <circle cx="18" cy="57.6" r="1.3" fill="#5b6b75"></circle>
+                            </svg>
+                        </div>
+                        <h3>3,000 Litre Water Tanker</h3>
+                        <div class="muted">3,000 litres capacity</div>
+                        <div class="product-meta">
+                            <span class="price">
+                                ₹1,800 <small>/ tanker</small>
+                            </span>
+                            <span class="muted">5 available</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="addToCart('t3000')">Select tanker</button>
+                    </article>
+                    <article class="product-card">
+                        <div class="product-visual">
+                            <svg class="tank-icon" viewBox="0 0 159 70" style="width:177px" role="img" aria-label="5,000 litre water tanker" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="79.5" cy="67.5" rx="76.5" ry="2.5" fill="#173c4a" opacity=".13"></ellipse>
+                                <rect x="4" y="53.1" width="151" height="5" rx="1.5" fill="#0b4d75"></rect>
+                                <rect x="6" y="21.1" width="112" height="32" rx="16" fill="#1479b8"></rect>
+                                <rect x="14" y="24.1" width="96" height="4.5" rx="2" fill="#fff" opacity=".28"></rect>
+                                <path d="M44.080000000000005 24.1V50.1M82.16000000000001 24.1V50.1" stroke="#0e639b" stroke-width="1.6" opacity=".8"></path>
+                                <rect x="56" y="17.1" width="12" height="5" rx="1.5" fill="#0e639b"></rect>
+                                <rect x="54" y="15.600000000000001" width="16" height="2.5" rx="1.2" fill="#0b4d75"></rect>
+                                <path d="M62 29.52105263157895c-4.2105263157894735 5.473684210526315-5.894736842105263 8.421052631578947-5.894736842105263 10.94736842105263a5.894736842105263 5.894736842105263 0 0 0 11.789473684210526 0c0-2.526315789473684-1.6842105263157894-5.473684210526315-5.894736842105263-10.94736842105263Z" fill="#fff" opacity=".92"></path>
+                                <rect x="1" y="51.1" width="6" height="4" rx="1.5" fill="#0b4d75"></rect>
+                                <rect x="1" y="54.1" width="3" height="6" rx="1" fill="#0b4d75"></rect>
+                                <path d="M121 56.1V24.1H140L147 37.1H155V56.1Z" fill="#0b4d75"></path>
+                                <path d="M125 28.1H138L143 37.1H125Z" fill="#bfe8f7"></path>
+                                <rect x="152" y="44.1" width="3" height="5" rx="1" fill="#ffd45e"></rect>
+                                <rect x="153" y="54.1" width="5" height="4" rx="1.5" fill="#0b4d75"></rect>
+                                <circle cx="143" cy="57.1" r="8.9" fill="#1f2d36"></circle>
+                                <circle cx="143" cy="57.1" r="4.0" fill="#cfd8dc"></circle>
+                                <circle cx="143" cy="57.1" r="1.3" fill="#5b6b75"></circle>
+                                <circle cx="18" cy="57.1" r="8.9" fill="#1f2d36"></circle>
+                                <circle cx="18" cy="57.1" r="4.0" fill="#cfd8dc"></circle>
+                                <circle cx="18" cy="57.1" r="1.3" fill="#5b6b75"></circle>
+                                <circle cx="38.8" cy="57.1" r="8.9" fill="#1f2d36"></circle>
+                                <circle cx="38.8" cy="57.1" r="4.0" fill="#cfd8dc"></circle>
+                                <circle cx="38.8" cy="57.1" r="1.3" fill="#5b6b75"></circle>
+                            </svg>
+                        </div>
+                        <h3>5,000 Litre Water Tanker</h3>
+                        <div class="muted">5,000 litres capacity</div>
+                        <div class="product-meta">
+                            <span class="price">
+                                ₹2,800 <small>/ tanker</small>
+                            </span>
+                            <span class="muted">4 available</span>
+                        </div>
+                        <button class="btn btn-primary" onclick="addToCart('t5000')">Select tanker</button>
+                    </article>
+                </div>
+            </section>
+            <section class="section how-section">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">HOW IT WORKS</span>
+                        <h2>Book water in three simple steps</h2>
+                    </div>
+                </div>
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <span class="step-number">01</span>
+                        <div class="step-icon">🚛</div>
+                        <h3>Select a tanker</h3>
+                        <p>Choose a capacity that matches your water requirement.</p>
+                    </article>
+                    <article class="step-card">
+                        <span class="step-number">02</span>
+                        <div class="step-icon">🗓️</div>
+                        <h3>Set delivery details</h3>
+                        <p>Enter your address and preferred date, time and delivery speed.</p>
+                    </article>
+                    <article class="step-card">
+                        <span class="step-number">03</span>
+                        <div class="step-icon">💳</div>
+                        <h3>Confirm your payment</h3>
+                        <p>Review your total price and confirm your payment to complete the booking.</p>
+                    </article>
+                </div>
+            </section>
+            <section class="cta-section">
+                <div>
+                    <span class="eyebrow">READY WHEN YOU NEED US</span>
+                    <h2>Don't let a water shortage stop your day.</h2>
+                    <p>Choose a tanker and request your delivery schedule.</p>
+                </div>
+                <a class="btn btn-white" href="tankers.html">Explore tankers →</a>
+            </section>
+            <p class="prototype-note">College project prototype: prices, availability and delivery statuses are sample data. No real tanker is dispatched.</p>
+        </main>
+        <footer id="site-footer" class="site-footer">
+            <div class="footer-inner">
+                <div>
+                    <a class="brand" href="index.html">
+                        <span class="brand-mark">💧</span>Neer Sathi
+                    </a>
+                    <p>Emergency Drinking Water Tanker Supply Booking System</p>
+                </div>
+                <div>
+                    <p>Built using HTML5 and JavaScript</p>
+                    <p>Educational frontend prototype · © 2026</p>
+                    <a class="footer-admin" href="admin.html">🔒 Admin Login</a>
+                </div>
+            </div>
+        </footer>
+        <!-- Code injected by live-server -->
+        <script>
+            // <![CDATA[  <-- For SVG support
+            if ('WebSocket' in window) {
+                (function() {
+                    function refreshCSS() {
+                        var sheets = [].slice.call(document.getElementsByTagName("link"));
+                        var head = document.getElementsByTagName("head")[0];
+                        for (var i = 0; i < sheets.length; ++i) {
+                            var elem = sheets[i];
+                            var parent = elem.parentElement || head;
+                            parent.removeChild(elem);
+                            var rel = elem.rel;
+                            if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+                                var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+                                elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+                            }
+                            parent.appendChild(elem);
+                        }
+                    }
+                    var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+                    var address = protocol + window.location.host + window.location.pathname + '/ws';
+                    var socket = new WebSocket(address);
+                    socket.onmessage = function(msg) {
+                        if (msg.data == 'reload')
+                            window.location.reload();
+                        else if (msg.data == 'refreshcss')
+                            refreshCSS();
+                    }
+                    ;
+                    if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+                        console.log('Live reload enabled.');
+                        sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+                    }
+                }
+                )();
+            } else {
+                console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+            }
+            // ]]>
+        </script>
+        <!-- Code injected by live-server -->
+        <script>
+            // <![CDATA[  <-- For SVG support
+            if ('WebSocket' in window) {
+                (function() {
+                    function refreshCSS() {
+                        var sheets = [].slice.call(document.getElementsByTagName("link"));
+                        var head = document.getElementsByTagName("head")[0];
+                        for (var i = 0; i < sheets.length; ++i) {
+                            var elem = sheets[i];
+                            var parent = elem.parentElement || head;
+                            parent.removeChild(elem);
+                            var rel = elem.rel;
+                            if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+                                var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+                                elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+                            }
+                            parent.appendChild(elem);
+                        }
+                    }
+                    var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+                    var address = protocol + window.location.host + window.location.pathname + '/ws';
+                    var socket = new WebSocket(address);
+                    socket.onmessage = function(msg) {
+                        if (msg.data == 'reload')
+                            window.location.reload();
+                        else if (msg.data == 'refreshcss')
+                            refreshCSS();
+                    }
+                    ;
+                    if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+                        console.log('Live reload enabled.');
+                        sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+                    }
+                }
+                )();
+            } else {
+                console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+            }
+            // ]]>
+        </script>
+    <!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
